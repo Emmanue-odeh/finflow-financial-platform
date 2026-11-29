@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Accounts | FinFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/accounts.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="accounts-header">
+
+    <div>
+        <span class="page-eyebrow">FINANCIAL MANAGEMENT</span>
+        <h1>My Accounts</h1>
+        <p>Manage and organize your financial accounts.</p>
+    </div>
+
+    <div class="account-count">
+        <span>REGISTERED ACCOUNTS</span>
+        <strong>{{ accounts|length }}</strong>
+    </div>
+
+</div>
+
+
+<!-- ACCOUNT OVERVIEW -->
+<section class="account-overview">
+
+    <div class="account-overview-card">
+        <div class="overview-icon">▣</div>
+
+        <div>
+            <span>TOTAL ACCOUNTS</span>
+            <h2>{{ accounts|length }}</h2>
+            <p>Your registered financial accounts</p>
+        </div>
+    </div>
+
+    <div class="account-overview-card">
+        <div class="overview-icon purple">◈</div>
+
+        <div>
+            <span>ACCOUNT TYPES</span>
+            <h2>{{ accounts|map(attribute='account_type')|unique|list|length }}</h2>
+            <p>Different account categories</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CREATE ACCOUNT AND ACCOUNT LIST -->
+<section class="accounts-layout">
+
+    <!-- CREATE ACCOUNT FORM -->
+    <article class="account-panel create-account-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Create New Account</h3>
+                <p>Add a financial account to your workspace.</p>
+            </div>
+
+            <span class="panel-icon">+</span>
+        </div>
+
+
+        <form method="POST"
+              action="{{ url_for('main.create_account_route') }}">
+
+            <div class="account-form-group">
+
+                <label for="name">Account Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="e.g. Personal Savings"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+            <div class="account-form-group">
+
+                <label for="account_type">Account Type</label>
+
+                <select id="account_type"
+                        name="account_type"
+                        required>
+
+                    <option value="">Select account type</option>
+                    <option value="savings">Savings Account</option>
+                    <option value="current">Current Account</option>
+                    <option value="cash">Cash Account</option>
+                    <option value="business">Business Account</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="account-form-group">
+
+                <label for="currency">Currency</label>
+
+                <select id="currency" name="currency" required>
+                    <option value="NGN">Nigerian Naira (NGN)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                </select>
+
+            </div>
+
+
+            <div class="account-form-group">
+
+                <label for="description">
+                    Description <span>(Optional)</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the purpose of this account..."
+                    rows="3"
+                    maxlength="255"
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="create-account-button">
+                Create Account
+                <span>→</span>
+            </button>
+
+        </form>
+
+    </article>
+
+
+    <!-- REGISTERED ACCOUNTS -->
+    <article class="account-panel registered-accounts-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>Registered Accounts</h3>
+                <p>Your financial accounts in one place.</p>
+            </div>
+
+            <span class="registered-count">
+                {{ accounts|length }} Accounts
+            </span>
+
+        </div>
+
+
+        {% if accounts %}
+
+            <div class="account-list">
+
+                {% for account in accounts %}
+
+                    <div class="account-item">
+
+                        <div class="account-item-icon">
+                            {% if account.account_type == 'business' %}
+                                ◈
+                            {% elif account.account_type == 'savings' %}
+                                ▣
+                            {% elif account.account_type == 'current' %}
+                                ⇄
+                            {% else %}
+                                ◉
+                            {% endif %}
+                        </div>
+
+
+                        <div class="account-item-details">
+
+                            <h4>{{ account.name }}</h4>
+
+                            <span>
+                                {{ account.account_type|replace('_', ' ')|title }}
+                                · {{ account.currency }}
+                            </span>
+
+                            {% if account.description %}
+                                <p>{{ account.description }}</p>
+                            {% endif %}
+
+                        </div>
+
+
+                        <span class="account-status">
+                            {% if account.is_active %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="accounts-empty-state">
+
+                <div class="empty-account-icon">▣</div>
+
+                <h4>No accounts yet</h4>
+
+                <p>
+                    You haven't created any financial accounts.
+                    Use the form to add your first account.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </article>
+
+</section>
+
+{% endblock %}

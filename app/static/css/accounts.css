@@ -1,0 +1,433 @@
+/* =========================================
+   FINFLOW — ACCOUNTS PAGE
+========================================= */
+
+.accounts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.accounts-header h1 {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: var(--text);
+}
+
+.accounts-header p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.account-count {
+    min-width: 165px;
+    padding: 17px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.account-count span,
+.account-overview-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.account-count strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 25px;
+    color: var(--text);
+}
+
+
+/* =========================================
+   ACCOUNT OVERVIEW
+========================================= */
+
+.account-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.account-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.account-overview-card:hover {
+    border-color: rgba(100, 117, 245, 0.45);
+    transform: translateY(-2px);
+}
+
+.overview-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(100, 117, 245, 0.13);
+    color: var(--primary-light);
+    font-size: 21px;
+}
+
+.overview-icon.purple {
+    background: rgba(155, 107, 250, 0.13);
+    color: var(--purple);
+}
+
+.account-overview-card h2 {
+    margin-top: 7px;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.account-overview-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MAIN ACCOUNTS LAYOUT
+========================================= */
+
+.accounts-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.account-panel {
+    min-width: 0;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.panel-heading h3 {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.panel-heading p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.panel-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(100, 117, 245, 0.14);
+    color: var(--primary-light);
+    font-size: 21px;
+}
+
+.registered-count {
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: var(--surface-light);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   CREATE ACCOUNT FORM
+========================================= */
+
+.account-form-group {
+    margin-bottom: 20px;
+}
+
+.account-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-form-group label span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.account-form-group input,
+.account-form-group select,
+.account-form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.account-form-group input,
+.account-form-group select {
+    min-height: 45px;
+}
+
+.account-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.account-form-group input::placeholder,
+.account-form-group textarea::placeholder {
+    color: #68758d;
+}
+
+.account-form-group select {
+    cursor: pointer;
+}
+
+.account-form-group select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.account-form-group input:focus,
+.account-form-group select:focus,
+.account-form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(100, 117, 245, 0.12);
+}
+
+.create-account-button {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(
+        110deg,
+        var(--primary),
+        var(--purple)
+    );
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: opacity 0.2s ease,
+                transform 0.2s ease;
+}
+
+.create-account-button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.create-account-button span {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   REGISTERED ACCOUNT LIST
+========================================= */
+
+.account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 17px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    transition: border-color 0.2s ease;
+}
+
+.account-item:hover {
+    border-color: rgba(100, 117, 245, 0.4);
+}
+
+.account-item-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(100, 117, 245, 0.13);
+    color: var(--primary-light);
+    font-size: 19px;
+}
+
+.account-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-item-details h4 {
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.account-item-details > span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.account-item-details p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.account-status {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(53, 201, 154, 0.12);
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.account-item:has(.account-status) {
+    position: relative;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.accounts-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 11px;
+}
+
+.empty-account-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 15px;
+    background: var(--surface-light);
+    color: var(--muted);
+    font-size: 23px;
+}
+
+.accounts-empty-state h4 {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.accounts-empty-state p {
+    max-width: 270px;
+    margin: 9px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .accounts-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .accounts-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-count {
+        width: 100%;
+    }
+
+    .account-overview {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .account-panel {
+        padding: 19px;
+    }
+
+    .account-item {
+        flex-wrap: wrap;
+    }
+
+    .account-status {
+        margin-left: auto;
+    }
+}

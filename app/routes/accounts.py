@@ -16,7 +16,9 @@ def accounts():
 
     return render_template(
         "accounts.html",
-        accounts=user_accounts
+        accounts=user_accounts,
+        page_title="Accounts",
+        active_page="accounts"
     )
 
 
@@ -27,13 +29,15 @@ def create_account_route():
 
     name = request.form.get("name", "")
     account_type = request.form.get("account_type", "")
+    currency = request.form.get("currency", "NGN")
     description = request.form.get("description", "")
 
     account, error = create_account(
         user_id=session["user_id"],
         name=name,
         account_type=account_type,
-        description=description
+        description=description,
+        currency=currency
     )
 
     if error:

@@ -9,10 +9,19 @@ ALLOWED_ACCOUNT_TYPES = {
     "business"
 }
 
+ALLOWED_CURRENCIES = {
+    "NGN",
+    "USD",
+    "GBP",
+    "EUR"
+}
 
-def create_account(user_id, name, account_type, description=None):
+
+def create_account(user_id, name, account_type, currency="NGN", description=None):
     name = name.strip()
     account_type = account_type.strip().lower()
+    currency = currency.strip().upper()
+    description = description.strip() if description else None
 
     if not name:
         return None, "Account name is required."
@@ -20,10 +29,14 @@ def create_account(user_id, name, account_type, description=None):
     if account_type not in ALLOWED_ACCOUNT_TYPES:
         return None, "Invalid account type."
 
+    if currency not in ALLOWED_CURRENCIES:
+        return None, "Invalid currency selected."
+
     new_account = Account(
         user_id=user_id,
         name=name,
         account_type=account_type,
+        currency=currency,
         description=description
     )
 
