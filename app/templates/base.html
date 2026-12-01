@@ -43,8 +43,9 @@
                     <span>▣</span> Accounts
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span>⇄</span> Transactions
+                <a href="{{ url_for('main.transactions') }}"
+                   class="nav-link {% if active_page == 'transactions' %}active{% endif %}">
+                     <span>⇄</span> Transactions
                 </a>
 
                 <a href="#" class="nav-link">

@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions | FinFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/transactions.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="transactions-header">
+
+    <div>
+        <span class="page-eyebrow">FINANCIAL MANAGEMENT</span>
+        <h1>Transactions</h1>
+        <p>Monitor, record and manage your financial activities.</p>
+    </div>
+
+    <div class="transaction-count">
+        <span>RECORDED TRANSACTIONS</span>
+        <strong>{{ transactions|length }}</strong>
+    </div>
+
+</div>
+
+
+<!-- TRANSACTION OVERVIEW -->
+<section class="transaction-overview">
+
+    <div class="transaction-overview-card">
+        <div class="transaction-overview-icon">⇄</div>
+        <div>
+            <span>TOTAL TRANSACTIONS</span>
+            <h2>{{ transactions|length }}</h2>
+            <p>All recorded activities</p>
+        </div>
+    </div>
+
+    <div class="transaction-overview-card">
+        <div class="transaction-overview-icon income-icon">↗</div>
+        <div>
+            <span>INCOME RECORDS</span>
+            <h2>{{ transactions|selectattr('transaction_type', 'equalto', 'income')|list|length }}</h2>
+            <p>Recorded income activities</p>
+        </div>
+    </div>
+
+    <div class="transaction-overview-card">
+        <div class="transaction-overview-icon expense-icon">↘</div>
+        <div>
+            <span>EXPENSE RECORDS</span>
+            <h2>{{ transactions|selectattr('transaction_type', 'equalto', 'expense')|list|length }}</h2>
+            <p>Recorded expense activities</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- TRANSACTION FORM AND HISTORY -->
+<section class="transactions-layout">
+
+    <!-- CREATE TRANSACTION -->
+    <article class="transaction-panel create-transaction-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Record Transaction</h3>
+                <p>Add income or expense to your account.</p>
+            </div>
+
+            <span class="panel-icon">+</span>
+        </div>
+
+
+        {% if accounts %}
+
+        <form method="POST"
+              action="{{ url_for('main.create_transaction_route') }}">
+
+            <div class="transaction-form-group">
+                <label for="transaction_type">Transaction Type</label>
+
+                <select id="transaction_type"
+                        name="transaction_type"
+                        required>
+                    <option value="">Select transaction type</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="account_id">Financial Account</label>
+
+                <select id="account_id"
+                        name="account_id"
+                        required>
+                    <option value="">Select account</option>
+
+                    {% for account in accounts %}
+                        {% if account.is_active %}
+                        <option value="{{ account.id }}">
+                            {{ account.name }} ({{ account.currency }})
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="amount">Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    placeholder="0.00"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="category">Category</label>
+
+                <input
+                    type="text"
+                    id="category"
+                    name="category"
+                    placeholder="e.g. Salary, Food, Transport"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="transaction_date">Transaction Date</label>
+
+                <input
+                    type="date"
+                    id="transaction_date"
+                    name="transaction_date"
+                    value="{{ today }}"
+                    required
+                >
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="status">Transaction Status</label>
+
+                <select id="status" name="status" required>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+
+            <div class="transaction-form-group">
+                <label for="description">
+                    Description <span>(Optional)</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Add transaction details..."
+                    rows="3"
+                    maxlength="255"
+                ></textarea>
+            </div>
+
+
+            <button type="submit" class="create-transaction-button">
+                Record Transaction
+                <span>→</span>
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="transaction-empty-form">
+            <h4>No active accounts available</h4>
+
+            <p>
+                Create an active financial account before recording
+                transactions.
+            </p>
+
+            <a href="{{ url_for('main.accounts') }}">
+                Go to Accounts →
+            </a>
+        </div>
+
+        {% endif %}
+
+    </article>
+
+
+    <!-- TRANSACTION HISTORY -->
+    <article class="transaction-panel transaction-history-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Transaction History</h3>
+                <p>Your recorded financial activities.</p>
+            </div>
+
+            <span class="registered-count">
+                {{ transactions|length }} Records
+            </span>
+        </div>
+
+
+        {% if transactions %}
+
+        <div class="transaction-table-wrapper">
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th>TRANSACTION</th>
+                        <th>ACCOUNT</th>
+                        <th>DATE</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>
+                            <div class="transaction-name">
+                                <strong>{{ transaction.category }}</strong>
+
+                                <span>
+                                    {{ transaction.transaction_type|title }}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="transaction-account">
+                                {{ transaction.account.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ transaction.transaction_date.strftime('%d %b %Y') }}
+                        </td>
+
+                        <td>
+                            <strong class="{% if transaction.transaction_type == 'income' %}income-amount{% else %}expense-amount{% endif %}">
+                                {% if transaction.transaction_type == 'income' %}
+                                    +
+                                {% else %}
+                                    -
+                                {% endif %}
+                                {{ transaction.account.currency }}
+                                {{ "{:,.2f}".format(transaction.amount) }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="transaction-status {{ transaction.status }}">
+                                {{ transaction.status|title }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="transactions-empty-state">
+
+            <div class="empty-transaction-icon">⇄</div>
+
+            <h4>No transactions recorded</h4>
+
+            <p>
+                Your financial activities will appear here
+                once you record your first transaction.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </article>
+
+</section>
+
+{% endblock %}

@@ -78,3 +78,16 @@ def create_transaction(
     db.session.commit()
 
     return new_transaction, None
+
+
+def get_user_transactions(user_id):
+    return (
+        Transaction.query
+        .join(Account)
+        .filter(Account.user_id == user_id)
+        .order_by(
+            Transaction.transaction_date.desc(),
+            Transaction.created_at.desc()
+        )
+        .all()
+    )

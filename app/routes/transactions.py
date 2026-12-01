@@ -4,8 +4,10 @@ from flask import render_template, request, redirect, url_for, session, flash
 
 from app.routes import main
 from app.services.account_service import get_user_accounts
-from app.services.transaction_service import create_transaction
-
+from app.services.transaction_service import (
+    create_transaction,
+    get_user_transactions
+)
 
 @main.route("/transactions")
 def transactions():
@@ -13,10 +15,13 @@ def transactions():
         return redirect(url_for("main.login"))
 
     user_accounts = get_user_accounts(session["user_id"])
+    user_transactions = get_user_transactions(session["user_id"])
 
     return render_template(
         "transactions.html",
         accounts=user_accounts,
+        transactions=user_transactions,
+        today=date.today().isoformat(),
         page_title="Transactions",
         active_page="transactions"
     )

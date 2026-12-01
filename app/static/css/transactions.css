@@ -1,0 +1,438 @@
+/* =========================================
+   TRANSACTIONS PAGE
+========================================= */
+
+.transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.transactions-header h1 {
+    color: var(--text);
+    font-size: 30px;
+    margin: 9px 0;
+    font-weight: 700;
+}
+
+.transactions-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.transaction-count {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px 23px;
+    min-width: 175px;
+}
+
+.transaction-count span,
+.transaction-overview-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.transaction-count strong {
+    display: block;
+    color: var(--text);
+    font-size: 26px;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   OVERVIEW CARDS
+========================================= */
+
+.transaction-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.transaction-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    min-width: 0;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.transaction-overview-card:hover {
+    border-color: rgba(100, 117, 245, 0.4);
+    transform: translateY(-3px);
+}
+
+.transaction-overview-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(100, 117, 245, 0.13);
+    color: var(--primary-light);
+    font-size: 23px;
+}
+
+.income-icon {
+    background: rgba(53, 201, 154, 0.12);
+    color: var(--success);
+}
+
+.expense-icon {
+    background: rgba(239, 95, 110, 0.12);
+    color: #ef6b7c;
+}
+
+.transaction-overview-card h2 {
+    color: var(--text);
+    font-size: 25px;
+    margin: 7px 0 4px;
+}
+
+.transaction-overview-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.transactions-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.65fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.transaction-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.panel-heading h3 {
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.panel-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(100, 117, 245, 0.14);
+    color: var(--primary-light);
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.registered-count {
+    white-space: nowrap;
+    background: var(--surface-light);
+    color: var(--muted);
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TRANSACTION FORM
+========================================= */
+
+.transaction-form-group {
+    margin-bottom: 18px;
+}
+
+.transaction-form-group label {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.transaction-form-group label span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.transaction-form-group input,
+.transaction-form-group select,
+.transaction-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 13px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.transaction-form-group input:focus,
+.transaction-form-group select:focus,
+.transaction-form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(100, 117, 245, 0.12);
+}
+
+.transaction-form-group input::placeholder,
+.transaction-form-group textarea::placeholder {
+    color: var(--muted);
+}
+
+.transaction-form-group select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.transaction-form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.create-transaction-button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(110deg, var(--primary), var(--purple));
+    border: none;
+    border-radius: 9px;
+    padding: 14px 16px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease,
+                transform 0.2s ease;
+}
+
+.create-transaction-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.create-transaction-button span {
+    font-size: 18px;
+}
+
+
+/* =========================================
+   TRANSACTION HISTORY TABLE
+========================================= */
+
+.transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.transaction-table thead th {
+    text-align: left;
+    padding: 13px 12px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction-table tbody td {
+    padding: 17px 12px;
+    color: var(--muted);
+    font-size: 11px;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transaction-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.transaction-name strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.transaction-name span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.transaction-account {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.income-amount {
+    color: var(--success);
+}
+
+.expense-amount {
+    color: #ef6b7c;
+}
+
+.transaction-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.transaction-status.completed {
+    color: var(--success);
+    background: rgba(53, 201, 154, 0.11);
+}
+
+.transaction-status.pending {
+    color: #e7b85b;
+    background: rgba(231, 184, 91, 0.11);
+}
+
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.transactions-empty-state,
+.transaction-empty-form {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.empty-transaction-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    border-radius: 15px;
+    background: rgba(100, 117, 245, 0.12);
+    color: var(--primary-light);
+    font-size: 25px;
+}
+
+.transactions-empty-state h4,
+.transaction-empty-form h4 {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.transactions-empty-state p,
+.transaction-empty-form p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.transaction-empty-form a {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--primary-light);
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+    .transactions-layout {
+        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .transaction-panel {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 900px) {
+    .transactions-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .transactions-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transaction-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .transaction-overview-card {
+        padding: 18px;
+    }
+
+    .transaction-count {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .transaction-panel {
+        padding: 17px;
+    }
+}
